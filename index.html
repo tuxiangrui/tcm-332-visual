@@ -300,71 +300,143 @@
   }
   .top-fab.show { display: flex; }
 
-  /* ===== Mobile Responsive Card Layout (<= 768px) ===== */
-  @media (max-width: 768px) {
-    body { font-size: 14px; }
-    .toolbar {
+  .mode-btn { display: none; }
+
+  /* ===== Mobile Landscape Full-Table Mode (auto on landscape phones, or forced via body.force-landscape) ===== */
+  @media (max-width: 1024px) {
+    .mode-btn { display: inline-flex; align-items: center; justify-content: center; }
+  }
+
+  @media (max-width: 960px) and (orientation: landscape), (max-height: 500px) and (orientation: landscape) {
+    body:not(.force-card) .toolbar {
+      position: static;
+      padding: 6px 10px;
+    }
+    body:not(.force-card) .doc-title { font-size: 14px; }
+    body:not(.force-card) .doc-sub { font-size: 11px; }
+    body:not(.force-card) .controls { gap: 5px; }
+    body:not(.force-card) .search-input { width: 165px; padding: 4px 8px; font-size: 12px; }
+    body:not(.force-card) .chap-select { max-width: 160px; padding: 4px 6px; font-size: 12px; }
+    body:not(.force-card) .pill { padding: 4px 7px; font-size: 11.5px; }
+    body:not(.force-card) .action-btn { padding: 4px 8px; font-size: 11.5px; }
+    body:not(.force-card) .container { margin: 6px auto 36px; padding: 0 6px; }
+    body:not(.force-card) table { table-layout: fixed; width: 100%; }
+    body:not(.force-card) thead th { font-size: 11.5px; padding: 5px 3px; }
+    body:not(.force-card) td { font-size: 11.5px; line-height: 1.42; padding: 4px 5px; }
+    body:not(.force-card) tr.grp td { font-size: 12px; padding: 5px 8px; }
+    body:not(.force-card) .c-photo { width: 52px; min-width: 52px; }
+    body:not(.force-card) .c-photo.open { width: 116px; min-width: 116px; }
+    body:not(.force-card) .c-idx { width: 28px; min-width: 28px; font-size: 11px; }
+    body:not(.force-card) .c-herb { width: 58px; min-width: 54px; font-size: 12px; }
+    body:not(.force-card) .c-lv { width: 38px; min-width: 36px; font-size: 11px; }
+    body:not(.force-card) .c-eff { width: 23%; min-width: 0; }
+    body:not(.force-card) .c-note { width: auto; min-width: 0; }
+    body:not(.force-card) .c-book { width: 68px; min-width: 68px; }
+    body:not(.force-card) .c-book.open { width: 230px; min-width: 210px; }
+    body:not(.force-card) .tgl-btn { padding: 3px 5px; font-size: 11px; gap: 2px; }
+    body:not(.force-card) .photo-box img { width: 104px; height: 84px; }
+  }
+
+  /* Manual forced landscape full-table mode (even when holding phone vertically or tapping toggle) */
+  body.force-landscape .toolbar {
+    position: static;
+    padding: 6px 8px;
+  }
+  body.force-landscape .doc-title { font-size: 14px; }
+  body.force-landscape .doc-sub { font-size: 11px; }
+  body.force-landscape .controls { gap: 5px; }
+  body.force-landscape .search-input { width: 165px; padding: 4px 8px; font-size: 12px; }
+  body.force-landscape .chap-select { max-width: 160px; padding: 4px 6px; font-size: 12px; }
+  body.force-landscape .pill { padding: 4px 7px; font-size: 11.5px; }
+  body.force-landscape .action-btn { padding: 4px 8px; font-size: 11.5px; }
+  body.force-landscape .container { margin: 6px auto 36px; padding: 0 4px; }
+  body.force-landscape .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body.force-landscape table { table-layout: fixed; width: 100%; min-width: 640px; }
+  body.force-landscape thead th { font-size: 11.5px; padding: 5px 3px; }
+  body.force-landscape td { font-size: 11.5px; line-height: 1.42; padding: 4px 5px; }
+  body.force-landscape tr.grp td { font-size: 12px; padding: 5px 8px; }
+  body.force-landscape .c-photo { width: 52px; min-width: 52px; }
+  body.force-landscape .c-photo.open { width: 116px; min-width: 116px; }
+  body.force-landscape .c-idx { width: 28px; min-width: 28px; font-size: 11px; }
+  body.force-landscape .c-herb { width: 58px; min-width: 54px; font-size: 12px; }
+  body.force-landscape .c-lv { width: 38px; min-width: 36px; font-size: 11px; }
+  body.force-landscape .c-eff { width: 23%; min-width: 0; }
+  body.force-landscape .c-note { width: auto; min-width: 0; }
+  body.force-landscape .c-book { width: 68px; min-width: 68px; }
+  body.force-landscape .c-book.open { width: 230px; min-width: 210px; }
+  body.force-landscape .tgl-btn { padding: 3px 5px; font-size: 11px; gap: 2px; }
+  body.force-landscape .photo-box img { width: 104px; height: 84px; }
+
+  /* ===== Mobile Portrait Card Layout (<= 768px portrait, unless force-landscape is active) ===== */
+  @media (max-width: 768px) and (orientation: portrait) {
+    body:not(.force-landscape) { font-size: 14px; }
+    body:not(.force-landscape) .toolbar {
       position: static;
       padding: 10px 12px;
     }
-    .doc-title { font-size: 15.5px; line-height: 1.35; }
-    .doc-sub { font-size: 11.5px; line-height: 1.4; }
-    .controls {
+    body:not(.force-landscape) .doc-title { font-size: 15.5px; line-height: 1.35; }
+    body:not(.force-landscape) .doc-sub { font-size: 11.5px; line-height: 1.4; }
+    body:not(.force-landscape) .controls {
       width: 100%;
       gap: 6px;
     }
-    .search-input, .chap-select {
+    body:not(.force-landscape) .search-input,
+    body:not(.force-landscape) .chap-select {
       width: 100%;
       max-width: 100%;
       font-size: 14px;
       padding: 7px 10px;
     }
-    .pill-group {
+    body:not(.force-landscape) .pill-group {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
     }
-    .pill {
+    body:not(.force-landscape) .pill {
       padding: 6px 4px;
       text-align: center;
       font-size: 13px;
     }
-    .action-btn {
+    body:not(.force-landscape) .action-btn {
       flex: 1 1 46%;
       text-align: center;
       padding: 7px 6px;
       font-size: 12.5px;
     }
-    .status-count {
+    body:not(.force-landscape) .status-count {
       width: 100%;
       text-align: right;
       margin: 0;
     }
 
-    .container {
+    body:not(.force-landscape) .container {
       margin: 8px auto 60px;
       padding: 0 8px;
     }
-    .table-wrap {
+    body:not(.force-landscape) .table-wrap {
       background: transparent;
       border: none;
       box-shadow: none;
       overflow: visible;
     }
-    table, thead, tbody, tr, td {
+    body:not(.force-landscape) table,
+    body:not(.force-landscape) thead,
+    body:not(.force-landscape) tbody,
+    body:not(.force-landscape) tr,
+    body:not(.force-landscape) td {
       display: block;
       width: 100% !important;
       min-width: 0 !important;
     }
-    thead { display: none; }
+    body:not(.force-landscape) thead { display: none; }
 
-    tr.grp {
+    body:not(.force-landscape) tr.grp {
       margin: 14px 0 8px;
       border-radius: 8px;
       overflow: hidden;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
-    tr.grp td {
+    body:not(.force-landscape) tr.grp td {
       background: var(--navy) !important;
       color: #FFFFFF !important;
       border: none;
@@ -372,7 +444,7 @@
       font-size: 13.5px;
     }
 
-    tr.herb-row {
+    body:not(.force-landscape) tr.herb-row {
       display: grid !important;
       grid-template-columns: auto 1fr auto;
       grid-template-areas:
@@ -388,17 +460,16 @@
       overflow: hidden;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
     }
-    tbody tr.herb-row:nth-child(even) td,
-    tbody tr.herb-row:hover td {
+    body:not(.force-landscape) tbody tr.herb-row:nth-child(even) td,
+    body:not(.force-landscape) tbody tr.herb-row:hover td {
       background: transparent;
     }
-    tr.herb-row td {
+    body:not(.force-landscape) tr.herb-row td {
       border: none;
       padding: 6px 10px;
     }
 
-    /* Card Header: # + 药材 + 要求 */
-    tr.herb-row td.c-idx {
+    body:not(.force-landscape) tr.herb-row td.c-idx {
       grid-area: idx;
       background: #F8FAFC !important;
       border-bottom: 1px solid #E2E8F0;
@@ -408,8 +479,8 @@
       color: #64748B;
       padding-right: 4px;
     }
-    tr.herb-row td.c-idx::before { content: "#"; font-weight: 600; }
-    tr.herb-row td.c-herb {
+    body:not(.force-landscape) tr.herb-row td.c-idx::before { content: "#"; font-weight: 600; }
+    body:not(.force-landscape) tr.herb-row td.c-herb {
       grid-area: herb;
       background: #F8FAFC !important;
       border-bottom: 1px solid #E2E8F0;
@@ -419,7 +490,7 @@
       align-items: center;
       padding-left: 6px;
     }
-    tr.herb-row td.c-lv {
+    body:not(.force-landscape) tr.herb-row td.c-lv {
       grid-area: lv;
       border-bottom: 1px solid #E2E8F0;
       display: flex;
@@ -429,61 +500,61 @@
       font-size: 12.5px;
     }
 
-    /* Card Body: 功效 & 特殊注意 */
-    tr.herb-row td.c-eff {
+    body:not(.force-landscape) tr.herb-row td.c-eff {
       grid-area: eff;
       padding: 8px 12px 4px;
       font-size: 14px;
       line-height: 1.55;
     }
-    tr.herb-row td.c-eff::before {
+    body:not(.force-landscape) tr.herb-row td.c-eff::before {
       content: "【功效】";
       font-weight: 700;
       color: var(--navy);
       margin-right: 2px;
     }
-    tr.herb-row td.c-note {
+    body:not(.force-landscape) tr.herb-row td.c-note {
       grid-area: note;
       padding: 4px 12px 8px;
       font-size: 13.5px;
       line-height: 1.55;
       color: #334155;
     }
-    tr.herb-row td.c-note::before {
+    body:not(.force-landscape) tr.herb-row td.c-note::before {
       content: "【注意】";
       font-weight: 700;
       color: #475569;
       margin-right: 2px;
     }
 
-    /* Card Collapsible Media Rows */
-    tr.herb-row td.c-photo {
+    body:not(.force-landscape) tr.herb-row td.c-photo {
       grid-area: photo;
       border-top: 1px dashed #E2E8F0;
       padding: 7px 12px;
       text-align: left;
     }
-    tr.herb-row td.c-book {
+    body:not(.force-landscape) tr.herb-row td.c-book {
       grid-area: book;
       border-top: 1px dashed #E2E8F0;
       padding: 7px 12px;
       text-align: left;
     }
-    .c-photo .tgl-btn, .c-book .tgl-btn {
+    body:not(.force-landscape) .c-photo .tgl-btn,
+    body:not(.force-landscape) .c-book .tgl-btn {
       width: 100%;
       padding: 7px 10px;
       font-size: 13px;
       border-radius: 6px;
     }
-    .photo-box img {
+    body:not(.force-landscape) .photo-box img {
       width: 100%;
       max-width: 300px;
       height: auto;
       max-height: 240px;
       object-fit: contain;
     }
+  }
 
-    /* Mobile Lightbox */
+  @media (max-width: 960px) {
     .lb-bar {
       flex-direction: column;
       align-items: flex-start;
@@ -571,6 +642,7 @@
       </div>
       <button type="button" class="action-btn" id="btnAllPhoto" onclick="toggleAllPhotos()">📷 全部展开药材图</button>
       <button type="button" class="action-btn" id="btnAllBook" onclick="toggleAllBooks()">📖 全部展开课本图</button>
+      <button type="button" class="action-btn mode-btn" id="btnViewMode" onclick="toggleViewMode()">📲 切横屏完整表</button>
       <span class="status-count" id="statusCount">显示 332 / 332 味</span>
     </div>
   </div>
@@ -836,6 +908,14 @@
     else if (e.key === '+' || e.key === '=') zoomLightbox(15);
     else if (e.key === '-') zoomLightbox(-15);
   });
+  function toggleViewMode() {
+    const isLand = document.body.classList.toggle('force-landscape');
+    document.body.classList.remove('force-card');
+    const btn = document.getElementById('btnViewMode');
+    btn.classList.toggle('active', isLand);
+    btn.textContent = isLand ? '📱 切回竖屏卡片' : '📲 切横屏完整表';
+  }
+
   window.addEventListener('scroll', () => {
     const fab = document.getElementById('topFab');
     if (fab) fab.classList.toggle('show', window.scrollY > 360);
