@@ -337,106 +337,188 @@
     body:not(.force-card) .photo-box img { width: 104px; height: 84px; }
   }
 
-  /* Manual forced landscape full-table mode (even when holding phone vertically or tapping toggle) */
-  body.force-landscape .toolbar {
+  /* ===== Built-in 90-degree Rotated Landscape Mode (works in WeChat & Portrait Lock!) ===== */
+  html.rotate-landscape, body.rotate-landscape {
+    overflow: hidden !important;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+  body.rotate-landscape #appShell {
+    position: fixed;
+    top: 0;
+    left: 100vw;
+    width: 100vh;
+    height: 100vw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: var(--bg);
+    z-index: 10;
+  }
+  body.rotate-landscape .lightbox {
+    top: 0;
+    left: 100vw;
+    right: auto;
+    bottom: auto;
+    width: 100vh;
+    height: 100vw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+  }
+  body.rotate-landscape .lb-body img {
+    max-width: 92vh;
+  }
+  .exit-land-fab {
+    display: none;
+    position: fixed;
+    right: 12px;
+    top: 10px;
+    z-index: 500;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: none;
+    background: rgba(220, 38, 38, 0.92);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  }
+  body.rotate-landscape .exit-land-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Manual forced landscape full-table mode (applies to both force-landscape and rotate-landscape) */
+  body.force-landscape .toolbar,
+  body.rotate-landscape .toolbar {
     position: static;
     padding: 6px 8px;
   }
-  body.force-landscape .doc-title { font-size: 14px; }
-  body.force-landscape .doc-sub { font-size: 11px; }
-  body.force-landscape .controls { gap: 5px; }
-  body.force-landscape .search-input { width: 165px; padding: 4px 8px; font-size: 12px; }
-  body.force-landscape .chap-select { max-width: 160px; padding: 4px 6px; font-size: 12px; }
-  body.force-landscape .pill { padding: 4px 7px; font-size: 11.5px; }
-  body.force-landscape .action-btn { padding: 4px 8px; font-size: 11.5px; }
-  body.force-landscape .container { margin: 6px auto 36px; padding: 0 4px; }
-  body.force-landscape .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  body.force-landscape table { table-layout: fixed; width: 100%; min-width: 640px; }
-  body.force-landscape thead th { font-size: 11.5px; padding: 5px 3px; }
-  body.force-landscape td { font-size: 11.5px; line-height: 1.42; padding: 4px 5px; }
-  body.force-landscape tr.grp td { font-size: 12px; padding: 5px 8px; }
-  body.force-landscape .c-photo { width: 52px; min-width: 52px; }
-  body.force-landscape .c-photo.open { width: 116px; min-width: 116px; }
-  body.force-landscape .c-idx { width: 28px; min-width: 28px; font-size: 11px; }
-  body.force-landscape .c-herb { width: 58px; min-width: 54px; font-size: 12px; }
-  body.force-landscape .c-lv { width: 38px; min-width: 36px; font-size: 11px; }
-  body.force-landscape .c-eff { width: 23%; min-width: 0; }
-  body.force-landscape .c-note { width: auto; min-width: 0; }
-  body.force-landscape .c-book { width: 68px; min-width: 68px; }
-  body.force-landscape .c-book.open { width: 230px; min-width: 210px; }
-  body.force-landscape .tgl-btn { padding: 3px 5px; font-size: 11px; gap: 2px; }
-  body.force-landscape .photo-box img { width: 104px; height: 84px; }
+  body.force-landscape .doc-title,
+  body.rotate-landscape .doc-title { font-size: 13.5px; }
+  body.force-landscape .doc-sub,
+  body.rotate-landscape .doc-sub { font-size: 11px; }
+  body.force-landscape .controls,
+  body.rotate-landscape .controls { gap: 5px; }
+  body.force-landscape .search-input,
+  body.rotate-landscape .search-input { width: 155px; padding: 4px 8px; font-size: 12px; }
+  body.force-landscape .chap-select,
+  body.rotate-landscape .chap-select { max-width: 150px; padding: 4px 6px; font-size: 12px; }
+  body.force-landscape .pill,
+  body.rotate-landscape .pill { padding: 4px 7px; font-size: 11.5px; }
+  body.force-landscape .action-btn,
+  body.rotate-landscape .action-btn { padding: 4px 8px; font-size: 11.5px; }
+  body.force-landscape .container,
+  body.rotate-landscape .container { margin: 6px auto 36px; padding: 0 6px; max-width: 100%; }
+  body.force-landscape .table-wrap,
+  body.rotate-landscape .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body.force-landscape table,
+  body.rotate-landscape table { table-layout: fixed; width: 100%; min-width: 0; }
+  body.force-landscape thead th,
+  body.rotate-landscape thead th { font-size: 11.5px; padding: 5px 3px; }
+  body.force-landscape td,
+  body.rotate-landscape td { font-size: 11.5px; line-height: 1.42; padding: 4px 5px; }
+  body.force-landscape tr.grp td,
+  body.rotate-landscape tr.grp td { font-size: 12px; padding: 5px 8px; }
+  body.force-landscape .c-photo,
+  body.rotate-landscape .c-photo { width: 52px; min-width: 52px; }
+  body.force-landscape .c-photo.open,
+  body.rotate-landscape .c-photo.open { width: 116px; min-width: 116px; }
+  body.force-landscape .c-idx,
+  body.rotate-landscape .c-idx { width: 28px; min-width: 28px; font-size: 11px; }
+  body.force-landscape .c-herb,
+  body.rotate-landscape .c-herb { width: 58px; min-width: 54px; font-size: 12px; }
+  body.force-landscape .c-lv,
+  body.rotate-landscape .c-lv { width: 38px; min-width: 36px; font-size: 11px; }
+  body.force-landscape .c-eff,
+  body.rotate-landscape .c-eff { width: 23%; min-width: 0; }
+  body.force-landscape .c-note,
+  body.rotate-landscape .c-note { width: auto; min-width: 0; }
+  body.force-landscape .c-book,
+  body.rotate-landscape .c-book { width: 68px; min-width: 68px; }
+  body.force-landscape .c-book.open,
+  body.rotate-landscape .c-book.open { width: 230px; min-width: 210px; }
+  body.force-landscape .tgl-btn,
+  body.rotate-landscape .tgl-btn { padding: 3px 5px; font-size: 11px; gap: 2px; }
+  body.force-landscape .photo-box img,
+  body.rotate-landscape .photo-box img { width: 104px; height: 84px; }
 
-  /* ===== Mobile Portrait Card Layout (<= 768px portrait, unless force-landscape is active) ===== */
+  /* ===== Mobile Portrait Card Layout (<= 768px portrait, unless force-landscape or rotate-landscape is active) ===== */
   @media (max-width: 768px) and (orientation: portrait) {
-    body:not(.force-landscape) { font-size: 14px; }
-    body:not(.force-landscape) .toolbar {
+    body:not(.force-landscape):not(.rotate-landscape) { font-size: 14px; }
+    body:not(.force-landscape):not(.rotate-landscape) .toolbar {
       position: static;
       padding: 10px 12px;
     }
-    body:not(.force-landscape) .doc-title { font-size: 15.5px; line-height: 1.35; }
-    body:not(.force-landscape) .doc-sub { font-size: 11.5px; line-height: 1.4; }
-    body:not(.force-landscape) .controls {
+    body:not(.force-landscape):not(.rotate-landscape) .doc-title { font-size: 15.5px; line-height: 1.35; }
+    body:not(.force-landscape):not(.rotate-landscape) .doc-sub { font-size: 11.5px; line-height: 1.4; }
+    body:not(.force-landscape):not(.rotate-landscape) .controls {
       width: 100%;
       gap: 6px;
     }
-    body:not(.force-landscape) .search-input,
-    body:not(.force-landscape) .chap-select {
+    body:not(.force-landscape):not(.rotate-landscape) .search-input,
+    body:not(.force-landscape):not(.rotate-landscape) .chap-select {
       width: 100%;
       max-width: 100%;
       font-size: 14px;
       padding: 7px 10px;
     }
-    body:not(.force-landscape) .pill-group {
+    body:not(.force-landscape):not(.rotate-landscape) .pill-group {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
     }
-    body:not(.force-landscape) .pill {
+    body:not(.force-landscape):not(.rotate-landscape) .pill {
       padding: 6px 4px;
       text-align: center;
       font-size: 13px;
     }
-    body:not(.force-landscape) .action-btn {
+    body:not(.force-landscape):not(.rotate-landscape) .action-btn {
       flex: 1 1 46%;
       text-align: center;
       padding: 7px 6px;
       font-size: 12.5px;
     }
-    body:not(.force-landscape) .status-count {
+    body:not(.force-landscape):not(.rotate-landscape) .status-count {
       width: 100%;
       text-align: right;
       margin: 0;
     }
 
-    body:not(.force-landscape) .container {
+    body:not(.force-landscape):not(.rotate-landscape) .container {
       margin: 8px auto 60px;
       padding: 0 8px;
     }
-    body:not(.force-landscape) .table-wrap {
+    body:not(.force-landscape):not(.rotate-landscape) .table-wrap {
       background: transparent;
       border: none;
       box-shadow: none;
       overflow: visible;
     }
-    body:not(.force-landscape) table,
-    body:not(.force-landscape) thead,
-    body:not(.force-landscape) tbody,
-    body:not(.force-landscape) tr,
-    body:not(.force-landscape) td {
+    body:not(.force-landscape):not(.rotate-landscape) table,
+    body:not(.force-landscape):not(.rotate-landscape) thead,
+    body:not(.force-landscape):not(.rotate-landscape) tbody,
+    body:not(.force-landscape):not(.rotate-landscape) tr,
+    body:not(.force-landscape):not(.rotate-landscape) td {
       display: block;
       width: 100% !important;
       min-width: 0 !important;
     }
-    body:not(.force-landscape) thead { display: none; }
+    body:not(.force-landscape):not(.rotate-landscape) thead { display: none; }
 
-    body:not(.force-landscape) tr.grp {
+    body:not(.force-landscape):not(.rotate-landscape) tr.grp {
       margin: 14px 0 8px;
       border-radius: 8px;
       overflow: hidden;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
-    body:not(.force-landscape) tr.grp td {
+    body:not(.force-landscape):not(.rotate-landscape) tr.grp td {
       background: var(--navy) !important;
       color: #FFFFFF !important;
       border: none;
@@ -444,7 +526,7 @@
       font-size: 13.5px;
     }
 
-    body:not(.force-landscape) tr.herb-row {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row {
       display: grid !important;
       grid-template-columns: auto 1fr auto;
       grid-template-areas:
@@ -460,16 +542,16 @@
       overflow: hidden;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
     }
-    body:not(.force-landscape) tbody tr.herb-row:nth-child(even) td,
-    body:not(.force-landscape) tbody tr.herb-row:hover td {
+    body:not(.force-landscape):not(.rotate-landscape) tbody tr.herb-row:nth-child(even) td,
+    body:not(.force-landscape):not(.rotate-landscape) tbody tr.herb-row:hover td {
       background: transparent;
     }
-    body:not(.force-landscape) tr.herb-row td {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td {
       border: none;
       padding: 6px 10px;
     }
 
-    body:not(.force-landscape) tr.herb-row td.c-idx {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-idx {
       grid-area: idx;
       background: #F8FAFC !important;
       border-bottom: 1px solid #E2E8F0;
@@ -479,8 +561,8 @@
       color: #64748B;
       padding-right: 4px;
     }
-    body:not(.force-landscape) tr.herb-row td.c-idx::before { content: "#"; font-weight: 600; }
-    body:not(.force-landscape) tr.herb-row td.c-herb {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-idx::before { content: "#"; font-weight: 600; }
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-herb {
       grid-area: herb;
       background: #F8FAFC !important;
       border-bottom: 1px solid #E2E8F0;
@@ -490,7 +572,7 @@
       align-items: center;
       padding-left: 6px;
     }
-    body:not(.force-landscape) tr.herb-row td.c-lv {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-lv {
       grid-area: lv;
       border-bottom: 1px solid #E2E8F0;
       display: flex;
@@ -500,52 +582,52 @@
       font-size: 12.5px;
     }
 
-    body:not(.force-landscape) tr.herb-row td.c-eff {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-eff {
       grid-area: eff;
       padding: 8px 12px 4px;
       font-size: 14px;
       line-height: 1.55;
     }
-    body:not(.force-landscape) tr.herb-row td.c-eff::before {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-eff::before {
       content: "【功效】";
       font-weight: 700;
       color: var(--navy);
       margin-right: 2px;
     }
-    body:not(.force-landscape) tr.herb-row td.c-note {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-note {
       grid-area: note;
       padding: 4px 12px 8px;
       font-size: 13.5px;
       line-height: 1.55;
       color: #334155;
     }
-    body:not(.force-landscape) tr.herb-row td.c-note::before {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-note::before {
       content: "【注意】";
       font-weight: 700;
       color: #475569;
       margin-right: 2px;
     }
 
-    body:not(.force-landscape) tr.herb-row td.c-photo {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-photo {
       grid-area: photo;
       border-top: 1px dashed #E2E8F0;
       padding: 7px 12px;
       text-align: left;
     }
-    body:not(.force-landscape) tr.herb-row td.c-book {
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-book {
       grid-area: book;
       border-top: 1px dashed #E2E8F0;
       padding: 7px 12px;
       text-align: left;
     }
-    body:not(.force-landscape) .c-photo .tgl-btn,
-    body:not(.force-landscape) .c-book .tgl-btn {
+    body:not(.force-landscape):not(.rotate-landscape) .c-photo .tgl-btn,
+    body:not(.force-landscape):not(.rotate-landscape) .c-book .tgl-btn {
       width: 100%;
       padding: 7px 10px;
       font-size: 13px;
       border-radius: 6px;
     }
-    body:not(.force-landscape) .photo-box img {
+    body:not(.force-landscape):not(.rotate-landscape) .photo-box img {
       width: 100%;
       max-width: 300px;
       height: auto;
@@ -575,6 +657,8 @@
 </style>
 </head>
 <body>
+<div id="appShell">
+<button type="button" class="exit-land-fab" onclick="toggleRotateLandscape()">↩ 退出横屏</button>
 
 <div class="toolbar">
   <div class="toolbar-top">
@@ -642,7 +726,7 @@
       </div>
       <button type="button" class="action-btn" id="btnAllPhoto" onclick="toggleAllPhotos()">📷 全部展开药材图</button>
       <button type="button" class="action-btn" id="btnAllBook" onclick="toggleAllBooks()">📖 全部展开课本图</button>
-      <button type="button" class="action-btn mode-btn" id="btnViewMode" onclick="toggleViewMode()">📲 切横屏完整表</button>
+      <button type="button" class="action-btn mode-btn" id="btnRotateLand" onclick="toggleRotateLandscape()">🔄 强制横屏</button>
       <span class="status-count" id="statusCount">显示 332 / 332 味</span>
     </div>
   </div>
@@ -669,7 +753,8 @@
   </div>
 </div>
 
-<button type="button" class="top-fab" id="topFab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+<button type="button" class="top-fab" id="topFab" onclick="scrollToTop()" title="回到顶部">↑</button>
+</div><!-- /#appShell -->
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
   <div class="lb-bar">
@@ -908,17 +993,34 @@
     else if (e.key === '+' || e.key === '=') zoomLightbox(15);
     else if (e.key === '-') zoomLightbox(-15);
   });
-  function toggleViewMode() {
-    const isLand = document.body.classList.toggle('force-landscape');
-    document.body.classList.remove('force-card');
-    const btn = document.getElementById('btnViewMode');
-    btn.classList.toggle('active', isLand);
-    btn.textContent = isLand ? '📱 切回竖屏卡片' : '📲 切横屏完整表';
+  function toggleRotateLandscape() {
+    const on = !document.body.classList.contains('rotate-landscape');
+    document.documentElement.classList.toggle('rotate-landscape', on);
+    document.body.classList.toggle('rotate-landscape', on);
+    const btn = document.getElementById('btnRotateLand');
+    if (btn) {
+      btn.classList.toggle('active', on);
+      btn.textContent = on ? '↩ 退出横屏' : '🔄 强制横屏';
+    }
+  }
+
+  function scrollToTop() {
+    if (document.body.classList.contains('rotate-landscape')) {
+      document.getElementById('appShell').scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   window.addEventListener('scroll', () => {
     const fab = document.getElementById('topFab');
     if (fab) fab.classList.toggle('show', window.scrollY > 360);
+  });
+  document.getElementById('appShell').addEventListener('scroll', function() {
+    const fab = document.getElementById('topFab');
+    if (fab && document.body.classList.contains('rotate-landscape')) {
+      fab.classList.toggle('show', this.scrollTop > 300);
+    }
   });
 </script>
 </body>
