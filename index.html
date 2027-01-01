@@ -5,22 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>《中药学》332味药材图文背诵对照表（含药材实拍 + 课本原图）</title>
 <style>
+  /* ===== Marathon Minimalist Swiss-Grid: Ceramic Light (Default) ===== */
   :root {
-    --bg: #0A0C0E;
-    --surface: #111418;
-    --surface-alt: #15191F;
-    --surface-hover: #1A2028;
-    --border: #252B33;
-    --border-strong: #363F4B;
-    --volt: #CCFF00;
-    --volt-dim: rgba(204, 255, 0, 0.12);
-    --text: #E6EBEF;
-    --text-bright: #FFFFFF;
-    --muted: #88929E;
-    --red: #FF5263;
+    --bg: #F2F4F2;
+    --surface: #FFFFFF;
+    --surface-alt: #F8F9F8;
+    --surface-hover: #EDF2EA;
+    --header-bg: #E8ECE8;
+    --toolbar-bg: rgba(242, 244, 242, 0.94);
+    --btn-bg: #FFFFFF;
+    --grp-bg: #E4E8E3;
+    --grp-text: #111418;
+    --border: #D5DBD5;
+    --border-strong: #B6BFB7;
+    --volt: #B4E600;
+    --volt-text: #111418;
+    --volt-dim: rgba(180, 230, 0, 0.18);
+    --text: #1E242B;
+    --text-bright: #0A0D10;
+    --muted: #5E6873;
+    --note-text: #3A434E;
+    --red: #D92638;
+    --lv-m-bg: #FDE8EA; --lv-m-fg: #B41D2D;
+    --lv-s-bg: #E3F2FD; --lv-s-fg: #0D5EA6;
+    --lv-l-bg: #EBEEF0; --lv-l-fg: #54606D;
     --mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
     --sans: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
   }
+
+  /* ===== Marathon Minimalist Swiss-Grid: Soft Titanium Dark (Auto-synced with OS dark mode) ===== */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171B20;
+      --surface: #1F242B;
+      --surface-alt: #242A33;
+      --surface-hover: #2C333E;
+      --header-bg: #1A1F26;
+      --toolbar-bg: rgba(23, 27, 32, 0.94);
+      --btn-bg: #1B2027;
+      --grp-bg: #1B2028;
+      --grp-text: #CCFF00;
+      --border: #313944;
+      --border-strong: #465160;
+      --volt: #CCFF00;
+      --volt-text: #111418;
+      --volt-dim: rgba(204, 255, 0, 0.14);
+      --text: #E6EBEF;
+      --text-bright: #FFFFFF;
+      --muted: #9BA6B4;
+      --note-text: #C6D0DB;
+      --red: #FF5C6C;
+      --lv-m-bg: rgba(255, 92, 108, 0.16); --lv-m-fg: #FF7885;
+      --lv-s-bg: rgba(56, 189, 248, 0.15); --lv-s-fg: #66D4FF;
+      --lv-l-bg: rgba(155, 166, 180, 0.12); --lv-l-fg: #9BA6B4;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171B20;
+    --surface: #1F242B;
+    --surface-alt: #242A33;
+    --surface-hover: #2C333E;
+    --header-bg: #1A1F26;
+    --toolbar-bg: rgba(23, 27, 32, 0.94);
+    --btn-bg: #1B2027;
+    --grp-bg: #1B2028;
+    --grp-text: #CCFF00;
+    --border: #313944;
+    --border-strong: #465160;
+    --volt: #CCFF00;
+    --volt-text: #111418;
+    --volt-dim: rgba(204, 255, 0, 0.14);
+    --text: #E6EBEF;
+    --text-bright: #FFFFFF;
+    --muted: #9BA6B4;
+    --note-text: #C6D0DB;
+    --red: #FF5C6C;
+    --lv-m-bg: rgba(255, 92, 108, 0.16); --lv-m-fg: #FF7885;
+    --lv-s-bg: rgba(56, 189, 248, 0.15); --lv-s-fg: #66D4FF;
+    --lv-l-bg: rgba(155, 166, 180, 0.12); --lv-l-fg: #9BA6B4;
+  }
+
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -42,7 +106,7 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(10, 12, 14, 0.94);
+    background: var(--toolbar-bg);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
     padding: 10px 18px;
@@ -89,20 +153,18 @@
     background: var(--surface);
     color: var(--text-bright);
     font-size: 12.5px;
-    width: 210px;
+    width: 205px;
     outline: none;
     transition: border-color .15s;
   }
-  .search-input::placeholder { color: #64707D; }
-  .search-input:focus {
-    border-color: var(--volt);
-  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-input:focus { border-color: var(--volt); }
   .chap-select {
     padding: 6px 8px;
     border: 1px solid var(--border-strong);
     border-radius: 2px;
     font-size: 12px;
-    max-width: 215px;
+    max-width: 210px;
     background: var(--surface);
     color: var(--text);
     outline: none;
@@ -129,14 +191,14 @@
   .pill:hover { color: var(--text-bright); background: var(--surface-hover); }
   .pill.active {
     background: var(--volt);
-    color: #0A0C0E;
+    color: var(--volt-text);
     font-weight: 700;
   }
   .action-btn {
     padding: 5px 10px;
     border-radius: 2px;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--btn-bg);
     color: var(--text);
     font-size: 12px;
     font-weight: 600;
@@ -145,13 +207,13 @@
     white-space: nowrap;
   }
   .action-btn:hover {
-    border-color: var(--volt);
-    color: var(--volt);
+    border-color: var(--text-bright);
+    background: var(--surface-hover);
   }
   .action-btn.active {
     background: var(--volt);
     border-color: var(--volt);
-    color: #0A0C0E;
+    color: var(--volt-text);
   }
 
   /* Main Swiss-Grid Table */
@@ -166,12 +228,11 @@
   thead th {
     position: sticky;
     top: 0;
-    background: #0E1115;
+    background: var(--header-bg);
     color: var(--muted);
     font-weight: 700;
     font-size: 11.5px;
     letter-spacing: 0.06em;
-    text-transform: uppercase;
     padding: 9px 6px;
     border-bottom: 1px solid var(--border-strong);
     border-right: 1px solid var(--border);
@@ -192,15 +253,15 @@
   tbody tr.herb-row:nth-child(even) td { background: var(--surface-alt); }
   tbody tr.herb-row:hover td { background: var(--surface-hover); }
   tr.grp td {
-    background: #0C0F13 !important;
-    color: var(--volt);
+    background: var(--grp-bg) !important;
+    color: var(--grp-text);
     font-weight: 700;
     font-size: 12.5px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     padding: 8px 12px;
     border-top: 1px solid var(--border-strong);
     border-bottom: 1px solid var(--border-strong);
-    border-left: 3px solid var(--volt);
+    border-left: 4px solid var(--volt);
   }
 
   .c-photo { width: 74px; min-width: 74px; text-align: center; vertical-align: top; }
@@ -210,15 +271,15 @@
   .c-herb { width: 84px; min-width: 76px; text-align: center; font-weight: 700; font-size: 14px; }
   td.c-herb { color: var(--text-bright); }
   .c-lv { width: 52px; min-width: 50px; text-align: center; font-weight: 700; font-size: 11.5px; letter-spacing: 0.04em; }
-  .c-eff { width: 20%; min-width: 130px; text-align: left; color: #F1F5F9; }
-  .c-note { min-width: 190px; text-align: left; color: #C2CBD4; }
+  .c-eff { width: 20%; min-width: 130px; text-align: left; color: var(--text); }
+  .c-note { min-width: 190px; text-align: left; color: var(--note-text); }
   .c-book { width: 96px; min-width: 96px; text-align: center; vertical-align: top; font-family: var(--mono); }
   .c-book.open { width: 340px; min-width: 280px; }
 
   /* Tactical Level Tags */
-  .lv-m { background: rgba(255, 82, 99, 0.14) !important; color: #FF6B7B; }
-  .lv-s { background: rgba(56, 189, 248, 0.13) !important; color: #5CD2FF; }
-  .lv-l { background: rgba(136, 146, 158, 0.10) !important; color: #8B96A3; }
+  .lv-m { background: var(--lv-m-bg) !important; color: var(--lv-m-fg); }
+  .lv-s { background: var(--lv-s-bg) !important; color: var(--lv-s-fg); }
+  .lv-l { background: var(--lv-l-bg) !important; color: var(--lv-l-fg); }
 
   /* Sharp Geometric Toggle Buttons */
   .tgl-btn {
@@ -229,7 +290,7 @@
     padding: 4px 8px;
     border-radius: 2px;
     border: 1px solid var(--border-strong);
-    background: #0D1014;
+    background: var(--btn-bg);
     color: var(--text);
     font-family: var(--mono);
     font-size: 11.5px;
@@ -237,11 +298,11 @@
     white-space: nowrap;
     transition: all .15s;
   }
-  .tgl-btn:hover { border-color: var(--volt); color: var(--volt); background: var(--volt-dim); }
+  .tgl-btn:hover { border-color: var(--text-bright); background: var(--volt-dim); }
   .tgl-btn.is-open {
     background: var(--volt);
     border-color: var(--volt);
-    color: #0A0C0E;
+    color: var(--volt-text);
     font-weight: 700;
   }
 
@@ -256,7 +317,7 @@
     cursor: zoom-in;
     display: block;
     margin: 0 auto;
-    background: #0A0C0E;
+    background: var(--bg);
     transition: border-color .15s;
   }
   .photo-box img:hover { border-color: var(--volt); }
@@ -268,14 +329,14 @@
     border: 1px solid var(--border-strong);
     border-radius: 2px;
     overflow: hidden;
-    background: #0D1014;
+    background: var(--surface);
   }
   .book-page-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 4px 8px;
-    background: #0D1014;
+    background: var(--header-bg);
     border-bottom: 1px solid var(--border);
     font-family: var(--mono);
     font-size: 11px;
@@ -284,22 +345,22 @@
   .book-page-bar button {
     border: none;
     background: transparent;
-    color: var(--volt);
+    color: var(--text-bright);
     cursor: pointer;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     padding: 1px 4px;
   }
   .book-page-bar button:hover { text-decoration: underline; }
   .book-page-card img { width: 100%; height: auto; display: block; cursor: zoom-in; }
 
-  /* Minimalist Dark Lightbox */
+  /* Lightbox */
   .lightbox {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(6, 8, 10, 0.94);
+    background: rgba(12, 15, 19, 0.9);
     flex-direction: column;
   }
   .lightbox.show { display: flex; }
@@ -308,23 +369,23 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px 18px;
-    background: #0D1014;
-    color: var(--text-bright);
-    border-bottom: 1px solid var(--border-strong);
+    background: #1A1F26;
+    color: #F4F6F8;
+    border-bottom: 1px solid #313944;
     gap: 12px;
   }
   .lb-title { font-weight: 600; font-size: 13.5px; letter-spacing: 0.02em; }
   .lb-tools { display: flex; align-items: center; gap: 6px; }
   .lb-btn {
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
+    border: 1px solid #465160;
+    background: #242A33;
+    color: #F4F6F8;
     padding: 5px 10px;
     border-radius: 2px;
     cursor: pointer;
     font-size: 12px;
   }
-  .lb-btn:hover { border-color: var(--volt); color: var(--volt); }
+  .lb-btn:hover { border-color: #CCFF00; color: #CCFF00; }
   .lb-body {
     flex: 1;
     overflow: auto;
@@ -337,7 +398,7 @@
     max-width: 92vw;
     height: auto;
     border-radius: 2px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid #465160;
     transition: width .12s;
   }
   .hidden { display: none !important; }
@@ -357,9 +418,9 @@
     width: 38px;
     height: 38px;
     border-radius: 2px;
-    border: 1px solid var(--volt);
-    background: rgba(10, 12, 14, 0.92);
-    color: var(--volt);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-bright);
     font-family: var(--mono);
     font-size: 16px;
     font-weight: 700;
@@ -367,6 +428,7 @@
     display: none;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   }
   .top-fab.show { display: flex; }
 
@@ -378,10 +440,7 @@
   }
 
   @media (max-width: 960px) and (orientation: landscape), (max-height: 500px) and (orientation: landscape) {
-    body:not(.force-card) .toolbar {
-      position: static;
-      padding: 6px 10px;
-    }
+    body:not(.force-card) .toolbar { position: static; padding: 6px 10px; }
     body:not(.force-card) .doc-title { font-size: 13.5px; }
     body:not(.force-card) .doc-sub { font-size: 11px; }
     body:not(.force-card) .controls { gap: 5px; }
@@ -449,8 +508,8 @@
     padding: 5px 11px;
     border-radius: 2px;
     border: 1px solid var(--volt);
-    background: #0A0C0E;
-    color: var(--volt);
+    background: #1A1F26;
+    color: #CCFF00;
     font-family: var(--mono);
     font-size: 11.5px;
     font-weight: 700;
@@ -459,10 +518,7 @@
   body.rotate-landscape .exit-land-fab { display: inline-flex; align-items: center; gap: 4px; }
 
   body.force-landscape .toolbar,
-  body.rotate-landscape .toolbar {
-    position: static;
-    padding: 6px 8px;
-  }
+  body.rotate-landscape .toolbar { position: static; padding: 6px 8px; }
   body.force-landscape .doc-title,
   body.rotate-landscape .doc-title { font-size: 13.5px; }
   body.force-landscape .doc-sub,
@@ -515,70 +571,48 @@
   /* ===== Mobile Portrait Minimalist Marathon Cards (<= 768px portrait) ===== */
   @media (max-width: 768px) and (orientation: portrait) {
     body:not(.force-landscape):not(.rotate-landscape) { font-size: 14px; }
-    body:not(.force-landscape):not(.rotate-landscape) .toolbar {
-      position: static;
-      padding: 10px 12px;
-    }
+    body:not(.force-landscape):not(.rotate-landscape) .toolbar { position: static; padding: 10px 12px; }
     body:not(.force-landscape):not(.rotate-landscape) .doc-title { font-size: 15px; line-height: 1.35; }
     body:not(.force-landscape):not(.rotate-landscape) .doc-sub { font-size: 11.5px; line-height: 1.4; }
     body:not(.force-landscape):not(.rotate-landscape) .controls { width: 100%; gap: 6px; }
     body:not(.force-landscape):not(.rotate-landscape) .search-input,
     body:not(.force-landscape):not(.rotate-landscape) .chap-select {
-      width: 100%;
-      max-width: 100%;
-      font-size: 13.5px;
-      padding: 7px 10px;
+      width: 100%; max-width: 100%; font-size: 13.5px; padding: 7px 10px;
     }
     body:not(.force-landscape):not(.rotate-landscape) .pill-group {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      width: 100%; display: grid; grid-template-columns: repeat(4, 1fr);
     }
     body:not(.force-landscape):not(.rotate-landscape) .pill {
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 12.5px;
+      padding: 6px 4px; text-align: center; font-size: 12.5px;
     }
     body:not(.force-landscape):not(.rotate-landscape) .action-btn {
-      flex: 1 1 30%;
-      text-align: center;
-      padding: 7px 6px;
-      font-size: 12px;
+      flex: 1 1 30%; text-align: center; padding: 7px 6px; font-size: 12px;
     }
     body:not(.force-landscape):not(.rotate-landscape) .status-count {
-      width: 100%;
-      text-align: right;
-      margin: 0;
+      width: 100%; text-align: right; margin: 0;
     }
 
-    body:not(.force-landscape):not(.rotate-landscape) .container {
-      margin: 8px auto 60px;
-      padding: 0 8px;
-    }
+    body:not(.force-landscape):not(.rotate-landscape) .container { margin: 8px auto 60px; padding: 0 8px; }
     body:not(.force-landscape):not(.rotate-landscape) .table-wrap {
-      background: transparent;
-      border: none;
-      overflow: visible;
+      background: transparent; border: none; overflow: visible;
     }
     body:not(.force-landscape):not(.rotate-landscape) table,
     body:not(.force-landscape):not(.rotate-landscape) thead,
     body:not(.force-landscape):not(.rotate-landscape) tbody,
     body:not(.force-landscape):not(.rotate-landscape) tr,
     body:not(.force-landscape):not(.rotate-landscape) td {
-      display: block;
-      width: 100% !important;
-      min-width: 0 !important;
+      display: block; width: 100% !important; min-width: 0 !important;
     }
     body:not(.force-landscape):not(.rotate-landscape) thead { display: none; }
 
     body:not(.force-landscape):not(.rotate-landscape) tr.grp {
       margin: 14px 0 8px;
       border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--volt);
+      border-left: 4px solid var(--volt);
     }
     body:not(.force-landscape):not(.rotate-landscape) tr.grp td {
-      background: #0D1014 !important;
-      color: var(--volt) !important;
+      background: var(--grp-bg) !important;
+      color: var(--grp-text) !important;
       border: none;
       padding: 7px 10px;
       font-size: 12.5px;
@@ -600,107 +634,60 @@
       overflow: hidden;
     }
     body:not(.force-landscape):not(.rotate-landscape) tbody tr.herb-row:nth-child(even) td,
-    body:not(.force-landscape):not(.rotate-landscape) tbody tr.herb-row:hover td {
-      background: transparent;
-    }
-    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td {
-      border: none;
-      padding: 6px 10px;
-    }
+    body:not(.force-landscape):not(.rotate-landscape) tbody tr.herb-row:hover td { background: transparent; }
+    body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td { border: none; padding: 6px 10px; }
 
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-idx {
       grid-area: idx;
-      background: #0D1014 !important;
+      background: var(--header-bg) !important;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      font-weight: 700;
-      color: var(--volt);
-      padding-right: 4px;
+      display: flex; align-items: center; font-weight: 700;
+      color: var(--muted); padding-right: 4px;
     }
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-idx::before { content: "#"; opacity: 0.7; }
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-herb {
       grid-area: herb;
-      background: #0D1014 !important;
+      background: var(--header-bg) !important;
       border-bottom: 1px solid var(--border);
-      text-align: left;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      padding-left: 6px;
+      text-align: left; font-size: 16px; display: flex; align-items: center; padding-left: 6px;
     }
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-lv {
       grid-area: lv;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 12px;
-      font-size: 12px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6px 12px; font-size: 12px;
     }
 
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-eff {
-      grid-area: eff;
-      padding: 8px 12px 4px;
-      font-size: 14px;
-      line-height: 1.55;
+      grid-area: eff; padding: 8px 12px 4px; font-size: 14px; line-height: 1.55;
     }
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-eff::before {
-      content: "功效 // ";
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--volt);
+      content: "功效 // "; font-family: var(--mono); font-weight: 700; font-size: 12px; color: var(--muted);
     }
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-note {
-      grid-area: note;
-      padding: 4px 12px 8px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #B6C0CA;
+      grid-area: note; padding: 4px 12px 8px; font-size: 13.5px; line-height: 1.55; color: var(--note-text);
     }
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-note::before {
-      content: "注意 // ";
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--muted);
+      content: "注意 // "; font-family: var(--mono); font-weight: 700; font-size: 12px; color: var(--muted);
     }
 
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-photo {
-      grid-area: photo;
-      border-top: 1px solid var(--border);
-      padding: 7px 12px;
-      text-align: left;
+      grid-area: photo; border-top: 1px solid var(--border); padding: 7px 12px; text-align: left;
     }
     body:not(.force-landscape):not(.rotate-landscape) tr.herb-row td.c-book {
-      grid-area: book;
-      border-top: 1px solid var(--border);
-      padding: 7px 12px;
-      text-align: left;
+      grid-area: book; border-top: 1px solid var(--border); padding: 7px 12px; text-align: left;
     }
     body:not(.force-landscape):not(.rotate-landscape) .c-photo .tgl-btn,
     body:not(.force-landscape):not(.rotate-landscape) .c-book .tgl-btn {
-      width: 100%;
-      padding: 7px 10px;
-      font-size: 12.5px;
+      width: 100%; padding: 7px 10px; font-size: 12.5px;
     }
     body:not(.force-landscape):not(.rotate-landscape) .photo-box img {
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      max-height: 240px;
-      object-fit: contain;
+      width: 100%; max-width: 300px; height: auto; max-height: 240px; object-fit: contain;
     }
   }
 
   @media (max-width: 960px) {
-    .lb-bar {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 8px 12px;
-      gap: 6px;
-    }
+    .lb-bar { flex-direction: column; align-items: flex-start; padding: 8px 12px; gap: 6px; }
     .lb-tools { width: 100%; flex-wrap: wrap; gap: 6px; }
     .lb-btn { padding: 5px 8px; font-size: 12px; }
     .lb-body { padding: 8px; }
@@ -778,6 +765,7 @@
       <button type="button" class="action-btn" id="btnAllPhoto" onclick="toggleAllPhotos()">📷 全部展开药材图</button>
       <button type="button" class="action-btn" id="btnAllBook" onclick="toggleAllBooks()">📖 全部展开课本图</button>
       <button type="button" class="action-btn mode-btn" id="btnRotateLand" onclick="toggleRotateLandscape()">🔄 强制横屏</button>
+      <button type="button" class="action-btn" id="btnTheme" onclick="cycleTheme()" title="切换昼夜主题（默认跟随系统）">◐ 跟随系统</button>
       <span class="status-count" id="statusCount">显示 332 / 332 味</span>
     </div>
   </div>
@@ -1044,6 +1032,29 @@
     else if (e.key === '+' || e.key === '=') zoomLightbox(15);
     else if (e.key === '-') zoomLightbox(-15);
   });
+  // Theme sync: auto (OS prefers-color-scheme) -> light -> dark
+  let themeMode = localStorage.getItem('tcm_theme') || 'auto';
+  function applyTheme() {
+    const root = document.documentElement;
+    const btn = document.getElementById('btnTheme');
+    if (themeMode === 'auto') {
+      root.removeAttribute('data-theme');
+      if (btn) btn.textContent = '◐ 跟随系统';
+    } else if (themeMode === 'light') {
+      root.setAttribute('data-theme', 'light');
+      if (btn) btn.textContent = '☀ 浅色';
+    } else {
+      root.setAttribute('data-theme', 'dark');
+      if (btn) btn.textContent = '☾ 深色';
+    }
+  }
+  function cycleTheme() {
+    themeMode = themeMode === 'auto' ? 'light' : (themeMode === 'light' ? 'dark' : 'auto');
+    localStorage.setItem('tcm_theme', themeMode);
+    applyTheme();
+  }
+  applyTheme();
+
   function toggleRotateLandscape() {
     const on = !document.body.classList.contains('rotate-landscape');
     document.documentElement.classList.toggle('rotate-landscape', on);
